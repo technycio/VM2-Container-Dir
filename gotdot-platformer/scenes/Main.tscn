@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://dxjwq2g4e2w8i"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_q4e7w"]
+[ext_resource type="PackedScene" path="res://scenes/Level.tscn" id="2_t8p0c"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_q4e7w")
+
+[node name="Level" parent="." instance=ExtResource("2_t8p0c")]

@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://cqtx1w5d8p0vg"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_7q5tg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f7b0j"]
+size = Vector2(36, 48)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_7q5tg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_f7b0j")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-18, 24, 18, 24, 18, -24, -18, -24)
+color = Color(0.152941, 0.54902, 0.901961, 1)
+position = Vector2(0, -8)

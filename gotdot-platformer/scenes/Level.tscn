@@ -1,0 +1,107 @@
+[gd_scene load_steps=9 format=3 uid="uid://c7p1yu6cxj1sg"]
+
+[ext_resource type="Script" path="res://scripts/level.gd" id="1_5k8mp"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="2_0xgag"]
+[ext_resource type="PackedScene" path="res://scenes/Collectible.tscn" id="3_x3f7v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(900, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform_long"]
+size = Vector2(220, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform_short"]
+size = Vector2(160, 24)
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_5k8mp")
+
+[node name="Background" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-960, -720, 960, -720, 960, 320, -960, 320)
+color = Color(0.109804, 0.137255, 0.223529, 1)
+z_index = -5
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(-320, -120)
+current = true
+smoothing_enabled = true
+smoothing_speed = 4.0
+
+[node name="Player" parent="." instance=ExtResource("2_0xgag")]
+position = Vector2(-320, -120)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(0, 240)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Polygon2D" type="Polygon2D" parent="Ground"]
+polygon = PackedVector2Array(-450, -24, 450, -24, 450, 24, -450, 24)
+color = Color(0.274510, 0.643137, 0.325490, 1)
+
+[node name="PlatformA" type="StaticBody2D" parent="."]
+position = Vector2(-200, 80)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformA"]
+shape = SubResource("RectangleShape2D_platform_long")
+
+[node name="Polygon2D" type="Polygon2D" parent="PlatformA"]
+polygon = PackedVector2Array(-110, -12, 110, -12, 110, 12, -110, 12)
+color = Color(0.196078, 0.482353, 0.239216, 1)
+
+[node name="PlatformB" type="StaticBody2D" parent="."]
+position = Vector2(120, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformB"]
+shape = SubResource("RectangleShape2D_platform_short")
+
+[node name="Polygon2D" type="Polygon2D" parent="PlatformB"]
+polygon = PackedVector2Array(-80, -12, 80, -12, 80, 12, -80, 12)
+color = Color(0.180392, 0.423529, 0.219608, 1)
+
+[node name="PlatformC" type="StaticBody2D" parent="."]
+position = Vector2(360, -120)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformC"]
+shape = SubResource("RectangleShape2D_platform_short")
+
+[node name="Polygon2D" type="Polygon2D" parent="PlatformC"]
+polygon = PackedVector2Array(-80, -12, 80, -12, 80, 12, -80, 12)
+color = Color(0.176471, 0.407843, 0.207843, 1)
+
+[node name="Collectibles" type="Node2D" parent="."]
+
+[node name="Coin1" parent="Collectibles" instance=ExtResource("3_x3f7v")]
+position = Vector2(-200, 32)
+
+[node name="Coin2" parent="Collectibles" instance=ExtResource("3_x3f7v")]
+position = Vector2(120, -68)
+
+[node name="Coin3" parent="Collectibles" instance=ExtResource("3_x3f7v")]
+position = Vector2(360, -168)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="CanvasLayer"]
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 16.0
+offset_top = 16.0
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/HUD"]
+custom_constants/margin_left = 12
+custom_constants/margin_top = 12
+custom_constants/margin_right = 12
+custom_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/HUD/MarginContainer"]
+alignment = 0
+
+[node name="Message" type="Label" parent="CanvasLayer/HUD/MarginContainer/VBoxContainer"]
+text = "Collect every coin. R to restart."
+theme_override_font_sizes/font_size = 18
+
+[node name="Counters" type="Label" parent="CanvasLayer/HUD/MarginContainer/VBoxContainer"]
+text = "Coins left: 0"
+theme_override_font_sizes/font_size = 16
